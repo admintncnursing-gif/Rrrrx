@@ -3,6 +3,7 @@ define('API_BASE',    'https://rozgarapinew.teachx.in');
 define('APP_NAME',    'ZXKAI');
 define('APP_TAGLINE', 'ZXKAI · Learning Portal');
 define('APP_VERSION', '4.0');
+define('APP_BUILD',   '2026-11-30-tls');
 define('TG_CHANNEL',  'https://t.me/+rmB8RrKIm8A0NGVl');
 define('TG_NAME',     'ZXKAI');
 define('ADMIN_PASS',  'Admin@Rozgar2024');

@@ -53,7 +53,7 @@ if (file_exists($rk)) {
 // ── Route ─────────────────────────────────────────────────────────
 switch ($action) {
     case 'ping':
-        echo json_encode(['ok'=>true,'ts'=>time(),'v'=>'1.1']);
+        echo json_encode(['ok'=>true,'ts'=>time(),'v'=>'1.1','build'=>defined('APP_BUILD')?APP_BUILD:'']);
         exit;
 
     case 'clearcache':
