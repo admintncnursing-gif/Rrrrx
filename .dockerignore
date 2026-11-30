@@ -1,0 +1,9 @@
+.git
+.gitignore
+.ideavo
+.vercel
+node_modules
+vendor
+*.log
+data/api_*.json
+data/rl2_*.json

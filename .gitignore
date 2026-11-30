@@ -1,2 +1,5 @@
 .ideavo/project
 *.log
+.vercel
+data/api_*.json
+data/rl2_*.json
