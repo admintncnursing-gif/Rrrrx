@@ -17,7 +17,7 @@ $_SESSION['nonce'] = $nonce;
 <link rel="icon" href="/zxkai-logo.svg" type="image/svg+xml">
 <title><?=APP_NAME?> · Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -206,6 +206,7 @@ body{color:var(--t1);font-family:'Outfit',sans-serif;-webkit-tap-highlight-color
 .w-start{background:linear-gradient(135deg,var(--p),#5b21b6);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
 .w-start:active,.w-login:active{opacity:.85}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 

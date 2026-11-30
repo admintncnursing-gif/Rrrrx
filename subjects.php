@@ -13,12 +13,12 @@ if(!$bid){ header('Location: batches.php'); exit; }
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#070a16">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="icon" href="/zxkai-logo.svg" type="image/svg+xml">
 <title>Subjects · <?=APP_NAME?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -39,11 +39,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .crumb::-webkit-scrollbar{display:none}
 .crumb a{font-size:9.5px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap;cursor:pointer;flex-shrink:0;text-decoration:none}
 .crumb a:hover{color:var(--text-dim)}
-.crumb a.act{color:#a5b4fc;font-weight:600}
+.crumb a.act{color:#10B981;font-weight:600}
 .crumb-sep{color:var(--line-strong);font-size:9px;flex-shrink:0}
 .hstrip{padding:16px 18px 0}
 .hstrip-title{font-size:22px;font-weight:800;letter-spacing:-.025em;margin-bottom:5px}
-.hstrip-title em{font-style:normal;background:linear-gradient(115deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hstrip-title em{font-style:normal;background:linear-gradient(115deg,#10B981,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hstrip-sub{font-size:11px;color:var(--text-mute);font-family:'JetBrains Mono',monospace}
 .srch-wrap{padding:16px 18px 0}
 .srch{position:relative}
@@ -53,7 +53,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .srch input::placeholder{color:var(--text-mute)}
 .sh{display:flex;align-items:center;padding:20px 18px 12px}
 .sh-left{display:flex;align-items:center;gap:9px;flex:1}
-.sh-ico{width:30px;height:30px;border-radius:9px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.22);display:flex;align-items:center;justify-content:center;font-size:12px;color:#a5b4fc}
+.sh-ico{width:30px;height:30px;border-radius:9px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.22);display:flex;align-items:center;justify-content:center;font-size:12px;color:#10B981}
 .sh-txt{font-size:14px;font-weight:700}
 .sh-cnt{font-size:9px;font-family:'JetBrains Mono',monospace;background:var(--surface-2);border:1px solid var(--line);color:var(--text-mute);padding:4px 10px;border-radius:8px}
 .list{display:flex;flex-direction:column;gap:10px;padding:0 18px 100px}
@@ -62,7 +62,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .lcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--brand),var(--accent));border-radius:3px 0 0 3px;opacity:0;transition:opacity .2s}
 .lcard:active{background:var(--surface-2);border-color:rgba(99,102,241,.35);transform:scale(.985)}
 .lcard:active::before{opacity:1}
-.lico{width:46px;height:46px;border-radius:13px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;font-size:18px;color:#a5b4fc;flex-shrink:0}
+.lico{width:46px;height:46px;border-radius:13px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;font-size:18px;color:#10B981;flex-shrink:0}
 .ltxt{flex:1;min-width:0}
 .lname{font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.01em}
 .lsub{font-size:10px;color:var(--text-mute);margin-top:4px;font-family:'JetBrains Mono',monospace;letter-spacing:.03em}
@@ -75,15 +75,16 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .empty-wrap i{font-size:44px;opacity:.3}
 .empty-wrap h3{font-size:15px;font-weight:700;color:var(--text-dim)}
 .empty-wrap p{font-size:12px;line-height:1.6;max-width:240px}
-.retry{margin-top:6px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3);color:#a5b4fc;padding:12px 24px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.retry{margin-top:6px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3);color:#10B981;padding:12px 24px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .bnav{flex-shrink:0;height:72px;background:rgba(10,14,28,.97);border-top:1px solid var(--line);display:flex;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--text-mute);padding:8px}
-.ni.on{color:#a5b4fc}
+.ni.on{color:#10B981}
 .ni i{font-size:20px}
 .ni span{font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.1em}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(14,20,36,.98);border:1px solid var(--line-strong);color:var(--text);padding:12px 22px;border-radius:15px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;opacity:0;transition:all .3s;z-index:9998;max-width:88vw;backdrop-filter:blur(16px);white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <div id="app">
@@ -126,7 +127,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     <div class="ni" onclick="history.back()"><i class="fas fa-arrow-left"></i><span>BACK</span></div>
   </nav>
 </div>
-<div class="toast" id="toast"><i class="fas fa-circle-info" style="color:#a5b4fc"></i><span id="tmsg"></span></div>
+<div class="toast" id="toast"><i class="fas fa-circle-info" style="color:#10B981"></i><span id="tmsg"></span></div>
 <script>
 (function(){const esc=()=>{try{document.documentElement.innerHTML='';}catch(e){}window.location.replace('about:blank');};setInterval(()=>{if((window.outerWidth-window.innerWidth)>180||(window.outerHeight-window.innerHeight)>230)esc();},900);document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C','U'].includes(e.key))||(e.ctrlKey&&['U','S'].includes(e.key)))e.preventDefault();});document.addEventListener('selectstart',e=>e.preventDefault());const _d={};Object.defineProperty(_d,'id',{get:()=>esc()});setInterval(()=>console.log(_d),2500);})();
 const BID=<?=intval($bid)?>,BN=<?=json_encode(urldecode($_GET['bn']??'Batch'))?>;

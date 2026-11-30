@@ -46,7 +46,7 @@ if ($logged && file_exists(USERS_LOG)) {
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="icon" href="/zxkai-logo.svg" type="image/svg+xml">
 <title>Admin · <?=APP_NAME?></title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -92,6 +92,7 @@ tr:hover td{background:rgba(124,58,237,.04)}
 .empty{text-align:center;padding:40px;color:var(--t3)}
 .ok-msg{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:10px;padding:10px 16px;font-size:13px;color:#4ade80;margin-bottom:16px}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <div class="wrap">

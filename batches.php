@@ -10,12 +10,12 @@ send_security_headers();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#070a16">
+<meta name="theme-color" content="#0B3D2E">
 <link rel="icon" href="/zxkai-logo.svg" type="image/svg+xml">
 <title><?=APP_NAME?> · My Batches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -50,12 +50,12 @@ body{-webkit-user-select:none;user-select:none}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 .live-chip span{font-size:10px;color:#6ee7b7;font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.12em}
 .hero-h{font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:6px}
-.hero-h em{font-style:normal;background:linear-gradient(115deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-h em{font-style:normal;background:linear-gradient(115deg,#10B981,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero-s{font-size:12px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
 /* Stats */
 .stats{display:flex;gap:10px;padding:20px 18px 0}
 .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 13px;display:flex;flex-direction:column;gap:3px}
-.stat-val{font-size:22px;font-weight:800;background:linear-gradient(135deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-val{font-size:22px;font-weight:800;background:linear-gradient(135deg,#10B981,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .stat-lbl{font-size:9px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
 /* Search */
 .srch-wrap{padding:18px 18px 0}
@@ -67,7 +67,7 @@ body{-webkit-user-select:none;user-select:none}
 /* Section */
 .sh{display:flex;align-items:center;padding:22px 18px 13px}
 .sh-left{display:flex;align-items:center;gap:10px;flex:1}
-.sh-ico{width:32px;height:32px;border-radius:10px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.24);display:flex;align-items:center;justify-content:center;font-size:13px;color:#a5b4fc}
+.sh-ico{width:32px;height:32px;border-radius:10px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.24);display:flex;align-items:center;justify-content:center;font-size:13px;color:#10B981}
 .sh-txt{font-size:15px;font-weight:700}
 .sh-cnt{font-size:9px;font-family:'JetBrains Mono',monospace;background:var(--surface-2);border:1px solid var(--line);color:var(--text-mute);padding:4px 10px;border-radius:8px}
 /* Grid */
@@ -84,7 +84,7 @@ body{-webkit-user-select:none;user-select:none}
 .bchips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .chip{font-size:9px;padding:4px 9px;border-radius:7px;font-weight:700;font-family:'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:4px;letter-spacing:.03em}
 .c-live{background:rgba(52,211,153,.13);color:#6ee7b7;border:1px solid rgba(52,211,153,.26)}
-.c-price{background:rgba(99,102,241,.16);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
+.c-price{background:rgba(99,102,241,.16);color:#10B981;border:1px solid rgba(99,102,241,.3)}
 .c-free{background:rgba(34,211,238,.11);color:var(--accent);border:1px solid rgba(34,211,238,.22)}
 /* Fav */
 .bfav{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;backdrop-filter:blur(8px);transition:transform .2s;z-index:2}
@@ -102,20 +102,21 @@ body{-webkit-user-select:none;user-select:none}
 .empty-wrap i{font-size:46px;opacity:.3}
 .empty-wrap h3{font-size:16px;font-weight:700;color:var(--text-dim)}
 .empty-wrap p{font-size:12px;line-height:1.6;max-width:260px}
-.retry{margin-top:8px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.32);color:#a5b4fc;padding:12px 26px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.retry{margin-top:8px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.32);color:#10B981;padding:12px 26px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .retry:active{background:rgba(99,102,241,.26)}
 /* Bottom nav */
 .bnav{flex-shrink:0;height:72px;background:rgba(10,14,28,.97);border-top:1px solid var(--line);display:flex;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:100}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--text-mute);transition:color .2s;padding:8px}
-.ni.on{color:#a5b4fc}
+.ni.on{color:#10B981}
 .ni i{font-size:20px;transition:transform .2s}
 .ni.on i{transform:scale(1.12)}
 .ni span{font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.1em}
-.ni.on::after{content:'';display:block;width:22px;height:2.5px;border-radius:2px;background:#a5b4fc;margin-top:-2px}
+.ni.on::after{content:'';display:block;width:22px;height:2.5px;border-radius:2px;background:#10B981;margin-top:-2px}
 /* Toast */
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(14,20,36,.98);border:1px solid var(--line-strong);color:var(--text);padding:12px 22px;border-radius:15px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;opacity:0;transition:all .3s;z-index:9998;max-width:88vw;backdrop-filter:blur(16px);white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <?php include 'splash.php'; ?>
@@ -162,7 +163,7 @@ body{-webkit-user-select:none;user-select:none}
   </nav>
 </div>
 
-<div class="toast" id="toast"><i class="fas fa-circle-info" style="color:#a5b4fc"></i><span id="tmsg"></span></div>
+<div class="toast" id="toast"><i class="fas fa-circle-info" style="color:#10B981"></i><span id="tmsg"></span></div>
 
 <script>
 (function(){

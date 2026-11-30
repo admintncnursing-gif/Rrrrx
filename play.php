@@ -339,22 +339,39 @@ if($mediaUrl !== '' || ($_GET['stream'] ?? '') === '1'){
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Video Player</title>
+<title>Video Player · ZXKAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{--brand:#6366f1;--brand-2:#8b5cf6;--bg:#070a16}
-html,body{width:100%;height:100%;margin:0;background:var(--bg);color:#f1f5f9;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-body{display:grid;place-items:center}
-main{width:min(100%,900px);padding:16px}
-video{display:block;width:100%;max-height:calc(100dvh - 32px);background:#000;border-radius:16px;box-shadow:0 20px 60px -30px rgba(0,0,0,.9)}
-#error{color:#f87171;text-align:center;padding:14px;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --deep:#0B3D2E;--deep-2:#0F4C39;--emerald:#10B981;--mint:#D1FAE5;--mint-50:#ECFDF5;
+  --grey-50:#F7F9F8;--grey-200:#E6ECE9;--ink:#12241F;--mute:#6B7C77;
+}
+html,body{width:100%;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#0F4C39 0%,#0B3D2E 45%,#082A20 100%);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:18px;gap:14px}
+.brandbar{display:flex;align-items:center;gap:10px;color:#fff;width:min(100%,960px)}
+.brandbar .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#34D399,#059669);display:grid;place-items:center;font-size:14px;color:#062a1f;font-weight:800}
+.brandbar .nm{font-weight:700;letter-spacing:-.01em;font-size:15px}
+.brandbar .sub{margin-left:auto;font-size:11px;color:rgba(236,253,245,.6);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+main{width:min(100%,960px);background:#fff;border-radius:20px;padding:10px;box-shadow:0 30px 80px -40px rgba(0,0,0,.7)}
+.vwrap{position:relative;border-radius:14px;overflow:hidden;background:#062a1f;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;background:#000}
+#error{display:none;align-items:center;justify-content:center;gap:10px;text-align:center;padding:26px 18px;color:#B91C1C;font-size:14px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.18);border-radius:14px;margin-top:10px}
+#error.show{display:flex}
+.foot{width:min(100%,960px);display:flex;justify-content:center}
+.foot a{color:rgba(236,253,245,.7);font-size:12px;text-decoration:none;border:1px solid rgba(167,243,208,.25);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.05)}
+.foot a:hover{color:#fff;border-color:#34D399}
 </style>
 </head>
 <body>
+<div class="brandbar"><span class="dot">Z</span><span class="nm">ZXKAI Learning</span><span class="sub">Lecture</span></div>
 <main>
-<video id="video" controls playsinline preload="metadata"></video>
-<p id="error" hidden></p>
+<div class="vwrap"><video id="video" controls playsinline preload="metadata"></video></div>
+<div id="error"></div>
 </main>
+<div class="foot"><a href="javascript:window.close()">Close player</a></div>
 <?php if($isHls): ?>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <?php endif; ?>
@@ -364,8 +381,8 @@ const fallback=<?=$fallbackJson?>;
 const video=document.getElementById('video');
 const error=document.getElementById('error');
 let usedFallback=false;
-function showError(message){error.textContent=message;error.hidden=false;}
-function clearError(){error.hidden=true;}
+function showError(message){error.textContent=message;error.classList.add('show');}
+function clearError(){error.classList.remove('show');}
 video.addEventListener('error',()=>{
   if(!usedFallback&&fallback){useFallback();return;}
   showError('Unable to load this video. Check your connection and try again.');

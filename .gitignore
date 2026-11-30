@@ -3,4 +3,5 @@
 .vercel
 data/api_*.json
 data/rl2_*.json
+data/vidres_*.json
 node_modules

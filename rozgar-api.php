@@ -296,37 +296,54 @@ function handle_video(int $vid, int $bid, string $q, int $sid = 0, int $tid = 0)
     $token  = $_SESSION['token']  ?? MASTER_TOKEN;
     $userid = $_SESSION['userid'] ?? MASTER_USERID;
 
-    $ep = '/get/fetchVideoDetailsById?course_id='.$bid.'&video_id='.$vid.'&ytflag=0&folder_wise_course=0';
-    $result = upstream_fetch($ep);
-
-    if ($result['_failed'] || empty($result['data'])) {
-        // Try cache
-        $cacheFile = DATA_DIR . 'api_' . md5('vid_'.$vid.'_'.$bid) . '.json';
-        if (file_exists($cacheFile)) {
-            $raw = @file_get_contents($cacheFile);
-            $result = $raw ? (json_decode($raw, true) ?: $result) : $result;
+    // Fast path: a source verified in the last 30 minutes is reused as-is.
+    $rcFile = DATA_DIR . 'vidres_' . md5($vid.'_'.$bid.'_'.$q) . '.json';
+    if (file_exists($rcFile)) {
+        $cached = json_decode(@file_get_contents($rcFile), true);
+        if (is_array($cached) && !empty($cached['url']) && !empty($cached['t'])
+            && time() - $cached['t'] < 1800 && !empty($cached['ok'])) {
+            $u = '/player?url='.urlencode($cached['url']);
+            if (!empty($cached['fb'])) $u .= '&fb='.urlencode($cached['fb']);
+            echo json_encode(['ok'=>true,'type'=>'video','url'=>$u]);
+            exit;
         }
     }
 
-    $d = $result['data'] ?? null;
-
-    // Content-list item always consulted too — it carries the direct MP4
+    // Content-list item first: it is cached locally and carries the direct MP4
     // file_link that usually outlives the HLS transcode masters.
     $item = ($sid && $tid) ? find_content_item($vid, $bid, $sid, $tid) : null;
 
-    // Fallback: resolve straight from the topic content list (survives upstream 429s)
-    if (!$d) {
+    $d = [];
+    $result = ['data' => null];
+
+    // Only hit the (slow, rate-limited) detail endpoint when the content item
+    // cannot supply a playable source on its own.
+    $itemHasSource = $item && (!empty($item['file_link']) || !empty($item['download_links']));
+    if (!$itemHasSource) {
+        $ep = '/get/fetchVideoDetailsById?course_id='.$bid.'&video_id='.$vid.'&ytflag=0&folder_wise_course=0';
+        $result = upstream_fetch($ep);
+
+        if ($result['_failed'] || empty($result['data'])) {
+            $cacheFile = DATA_DIR . 'api_' . md5('vid_'.$vid.'_'.$bid) . '.json';
+            if (file_exists($cacheFile)) {
+                $raw = @file_get_contents($cacheFile);
+                $result = $raw ? (json_decode($raw, true) ?: $result) : $result;
+            }
+        }
+
+        $d = $result['data'] ?? [];
+        if (empty($d)) $d = $item ?: [];
+
+        if (!empty($result['data'])) {
+            $cacheFile = DATA_DIR . 'api_' . md5('vid_'.$vid.'_'.$bid) . '.json';
+            @file_put_contents($cacheFile, json_encode($result));
+        }
+    } else {
         $d = $item;
     }
 
-    if (!$d && !$item) { json_exit(404, 'Video not found or upstream error'); }
-    $d = $d ?: [];
-
-    // Cache video detail
-    if (!empty($result['data'])) {
-        $cacheFile = DATA_DIR . 'api_' . md5('vid_'.$vid.'_'.$bid) . '.json';
-        @file_put_contents($cacheFile, json_encode($result));
-    }
+    if (empty($d) && !$item) { json_exit(404, 'Video not found or upstream error'); }
+    if (empty($d)) $d = $item ?: [];
 
     $player = '/player?url=';
 
@@ -374,20 +391,56 @@ function handle_video(int $vid, int $bid, string $q, int $sid = 0, int $tid = 0)
 
     if (!$cands) { json_exit(404, 'No playable source found for this video'); }
 
+    // Reuse a recently verified source so repeat plays are instant.
+    $rcFile = DATA_DIR . 'vidres_' . md5($vid.'_'.$bid.'_'.$q) . '.json';
+    $resolved = [];
+    if (file_exists($rcFile)) {
+        $cached = json_decode(@file_get_contents($rcFile), true);
+        if (is_array($cached) && !empty($cached['url']) && !empty($cached['t']) && time() - $cached['t'] < 1800) {
+            $resolved = $cached;
+        }
+    }
+
+    $chosen = null;
+    if ($resolved) {
+        foreach ($cands as $cand) {
+            if ($cand[0] === $resolved['url']) { $chosen = $cand; break; }
+        }
+    }
+
     // Return the first source the CDN actually serves (dead HLS masters are common).
-    $chosen = $cands[0];
-    foreach ($cands as $cand) {
-        if (media_reachable($cand[0])) { $chosen = $cand; break; }
+    if ($chosen === null) {
+        $chosen = $cands[0];
+        foreach ($cands as $cand) {
+            if (media_reachable($cand[0])) { $chosen = $cand; break; }
+        }
+        @file_put_contents($rcFile, json_encode(['url'=>$chosen[0],'t'=>time(),'ok'=>true]));
     }
 
     // Pick a different reachable source as a playback fallback (prefer MP4).
     $fallback = null;
-    foreach ($cands as $cand) {
-        if ($cand[0] === $chosen[0]) continue;
-        if (!media_reachable($cand[0])) continue;
-        $isMp4 = strtolower(pathinfo(parse_url($cand[0], PHP_URL_PATH) ?: '', PATHINFO_EXTENSION)) !== 'm3u8';
-        if ($isMp4) { $fallback = $cand; break; }
-        if ($fallback === null) $fallback = $cand;
+    $fallbackCandidates = $cands;
+    if (!empty($resolved['fb'])) {
+        foreach ($cands as $cand) {
+            if ($cand[0] === $resolved['fb']) { $fallback = $cand; break; }
+        }
+    }
+    if ($fallback === null) {
+        foreach ($fallbackCandidates as $cand) {
+            if ($cand[0] === $chosen[0]) continue;
+            if (!media_reachable($cand[0])) continue;
+            $isMp4 = strtolower(pathinfo(parse_url($cand[0], PHP_URL_PATH) ?: '', PATHINFO_EXTENSION)) !== 'm3u8';
+            if ($isMp4) { $fallback = $cand; break; }
+            if ($fallback === null) $fallback = $cand;
+        }
+        if ($fallback !== null) {
+            $prev = is_array($resolved) ? $resolved : [];
+            $prev['url'] = $chosen[0];
+            $prev['fb'] = $fallback[0];
+            $prev['t'] = time();
+            $prev['ok'] = true;
+            @file_put_contents($rcFile, json_encode($prev));
+        }
     }
 
     $url = $player.urlencode($chosen[0]).$chosen[1];
