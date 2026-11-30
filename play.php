@@ -8,16 +8,17 @@ send_security_headers();
 
 function supported_media_url(string $url): bool {
     $parts = parse_url($url);
-    if (!$parts || strtolower($parts['scheme'] ?? '') !== 'https' || empty($parts['host'])
+    $scheme = strtolower($parts['scheme'] ?? '');
+    if (!$parts || !in_array($scheme, ['https', 'http'], true) || empty($parts['host'])
         || isset($parts['user']) || isset($parts['pass'])
-        || (isset($parts['port']) && $parts['port'] !== 443)) {
+        || (isset($parts['port']) && !in_array((int)$parts['port'], [443, 80], true))) {
         return false;
     }
 
     $host = strtolower(rtrim($parts['host'], '.'));
     foreach ([
         'appx.co.in', 'classx.co.in', 'teachx.in', 'kaxa.in',
-        'akamai.net.in', 'akamaized.net', 'cloudfront.net',
+        'cloud-front.in', 'akamai.net.in', 'akamaized.net', 'cloudfront.net',
         'amazonaws.com', 'googleapis.com', 'googlevideo.com',
     ] as $domain) {
         if ($host === $domain || str_ends_with($host, '.'.$domain)) {
