@@ -1,0 +1,9 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZXKAI learning portal (PHP + Apache)",
+  "scripts": {
+    "start": "bash serve.sh"
+  }
+}

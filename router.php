@@ -3,13 +3,15 @@
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 $map = [
-    '/player'    => '/play.php',
+    '/player'     => '/play.php',
     '/pdf-viewer' => '/pdf.php',
 ];
 
-$target = $path;
-if (isset($map[$path])) {
-    $target = $map[$path];
+$target = $map[$path] ?? $path;
+
+// Root and directory requests fall back to index.php (like Apache's DirectoryIndex).
+if ($target === '' || $target === '/' || is_dir(__DIR__ . $target)) {
+    $target = rtrim($target, '/') . '/index.php';
 }
 
 $file = __DIR__ . $target;
