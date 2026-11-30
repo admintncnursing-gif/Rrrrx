@@ -410,9 +410,9 @@ if(video.canPlayType('application/vnd.apple.mpegurl')){
   hls.attachMedia(video);
   hls.on(Hls.Events.ERROR,(_,data)=>{
     if(data.fatal){
-      hls.destroy();
-      if(fallback){useFallback();}
-      else{showError('Unable to load this video. Check your connection and try again.');}
+      // Fall back to native browser playback for HLS that hls.js can't handle.
+      video.src=proxiedSource(source);
+      video.play().catch(()=>{});
     }
   });
 }else{
